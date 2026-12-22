@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: checkline-todo
+    env: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SESSION_TTL_DAYS
+        value: "7"
+      - key: DATABASE_URL
+        fromService:
+          type: postgres
+          name: checkline-todo-db
+          property: connectionString
+  - type: postgres
+    name: checkline-todo-db
+    plan: free
+    databaseName: checkline_todo
+    user: checkline_user
