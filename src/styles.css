@@ -293,16 +293,16 @@ button:disabled {
 }
 
 .password-field .input {
-  padding-right: 40px;
+  padding-right: 44px;
+  position: relative;
 }
 
 .password-toggle {
   position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 32px;
-  height: 32px;
+  inset: 0;
+  margin: auto;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: none;
   background: transparent;
@@ -312,7 +312,6 @@ button:disabled {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  line-height: 0;
 }
 
 .password-toggle:hover {
