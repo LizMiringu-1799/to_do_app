@@ -288,6 +288,38 @@ button:disabled {
   box-shadow: 0 0 0 3px var(--danger-soft);
 }
 
+.password-field {
+  position: relative;
+}
+
+.password-field .input {
+  padding-right: 40px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.password-toggle:hover {
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
 .field-error {
   margin: 6px 0 0;
   font-size: 13px;

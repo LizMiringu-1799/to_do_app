@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
-import { AlertCircle, Check } from 'lucide-react';
+import { AlertCircle, Check, Eye, EyeOff } from 'lucide-react';
 import { ApiError, api } from '../api';
 import type { Theme } from '../hooks/useTheme';
 import type { User } from '../types';
@@ -32,6 +32,7 @@ export function AuthView({
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const headingId = useId();
   const emailId = useId();
@@ -192,14 +193,14 @@ export function AuthView({
               )}
             </div>
 
-            <div className="form-field">
+            <div className="form-field password-field">
               <label htmlFor={passwordId}>
                 Password <span aria-hidden="true">*</span>
               </label>
               <input
                 id={passwordId}
                 name="password"
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 className="input"
                 autoComplete={isSignup ? 'new-password' : 'current-password'}
                 value={password}
@@ -215,6 +216,15 @@ export function AuthView({
                 aria-describedby={passwordDescribedBy}
                 placeholder={isSignup ? 'At least 8 characters' : 'Enter your password'}
               />
+              <button
+                type="button"
+                className="password-toggle"
+                onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? 'Hide' : 'Show'}
+                aria-pressed={showPassword}
+              >
+                {showPassword ? <EyeOff size={16} strokeWidth={1.5} /> : <Eye size={16} strokeWidth={1.5} />}
+              </button>
               {isSignup && !errors.password && (
                 <p id={passwordHintId} className="field-hint">
                   Use at least 8 characters.
